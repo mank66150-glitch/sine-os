@@ -4,6 +4,19 @@ let windowCount = 0;
 const openWindows = {};
 let focusedWindowId = null;
 
+// Proxy configurations
+const PROXIES = {
+    'none': { name: 'Direct (No Proxy)', url: '' },
+    'corsproxy': { name: 'CORS Proxy', url: 'https://cors-anywhere.herokuapp.com/' },
+    'allorigins': { name: 'AllOrigins', url: 'https://api.allorigins.win/get?url=' },
+    'textproxy': { name: 'TextProxy', url: 'https://textproxy.io/?url=' },
+    'thingproxy': { name: 'ThingProxy', url: 'https://thingproxy.freehostia.com/fetch/' },
+    'privacyproxy': { name: 'Privacy Proxy', url: 'https://www.privacy.com.au/proxy.php?q=' },
+    'anonymouse': { name: 'Anonymouse', url: 'http://anonymouse.org/cgi-bin/anon-www.cgi/' },
+};
+
+let selectedProxy = 'none';
+
 // Initialize on page load
 window.addEventListener('DOMContentLoaded', () => {
     const currentUser = localStorage.getItem('currentUser');
@@ -187,16 +200,34 @@ function closeWindow(windowId) {
 
 // Browser App
 function openBrowser() {
+    const proxyOptions = Object.entries(PROXIES).map(([key, proxy]) => 
+        `<option value="${key}">${proxy.name}</option>`
+    ).join('');
+    
     const content = `
         <div class="browser-controls">
             <button class="browser-btn" onclick="browserBack()">← Back</button>
             <button class="browser-btn" onclick="browserForward()">Forward →</button>
             <button class="browser-btn" onclick="browserRefresh()">↻ Refresh</button>
+            <select class="proxy-select" id="proxySelect" onchange="changeProxy()">
+                ${proxyOptions}
+            </select>
         </div>
         <input type="text" class="address-bar" id="addressBar" placeholder="Enter URL (e.g., google.com)" onkeypress="handleBrowserKeypress(event)">
+        <div class="browser-loading" id="browserLoading" style="display: none; padding: 20px; text-align: center; color: #0078d4;">
+            Loading through proxy...
+        </div>
         <div class="browser-content" id="browserContent"></div>
     `;
     createWindow('Browser', content, 800, 600);
+}
+
+function changeProxy() {
+    const select = document.getElementById('proxySelect');
+    if (select) {
+        selectedProxy = select.value;
+        localStorage.setItem('selectedProxy', selectedProxy);
+    }
 }
 
 function handleBrowserKeypress(e) {
@@ -214,15 +245,58 @@ function browserNavigate() {
         finalUrl = 'https://' + url;
     }
     
-    document.getElementById('browserContent').innerHTML = `<iframe src="${finalUrl}" style="width:100%; height:100%; border:none;"></iframe>`;
+    const proxy = PROXIES[selectedProxy];
+    const loading = document.getElementById('browserLoading');
+    const content = document.getElementById('browserContent');
+    
+    // Show loading
+    if (loading) loading.style.display = 'block';
+    if (content) content.innerHTML = '';
+    
+    // If using AllOrigins, use their JSON format
+    if (selectedProxy === 'allorigins') {
+        fetch(proxy.url + encodeURIComponent(finalUrl))
+            .then(res => res.json())
+            .then(data => {
+                if (loading) loading.style.display = 'none';
+                if (content) content.innerHTML = data.contents;
+            })
+            .catch(err => {
+                if (loading) loading.style.display = 'none';
+                if (content) content.innerHTML = `<div style="padding: 20px; color: #ff6b6b;">Error loading through proxy: ${err.message}</div>`;
+            });
+    } else if (selectedProxy === 'none') {
+        // Direct access
+        if (loading) loading.style.display = 'none';
+        if (content) content.innerHTML = `<iframe src="${finalUrl}" style="width:100%; height:100%; border:none;"></iframe>`;
+    } else {
+        // Other proxies
+        const proxiedUrl = proxy.url + finalUrl;
+        if (loading) loading.style.display = 'none';
+        if (content) content.innerHTML = `<iframe src="${proxiedUrl}" style="width:100%; height:100%; border:none;"></iframe>`;
+    }
 }
 
 function browserBack() {
-    console.log('Back button clicked');
+    const iframe = document.querySelector('.browser-content iframe');
+    if (iframe && iframe.contentWindow) {
+        try {
+            iframe.contentWindow.history.back();
+        } catch (e) {
+            console.log('Cannot access iframe history');
+        }
+    }
 }
 
 function browserForward() {
-    console.log('Forward button clicked');
+    const iframe = document.querySelector('.browser-content iframe');
+    if (iframe && iframe.contentWindow) {
+        try {
+            iframe.contentWindow.history.forward();
+        } catch (e) {
+            console.log('Cannot access iframe history');
+        }
+    }
 }
 
 function browserRefresh() {
