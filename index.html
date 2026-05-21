@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sine OS - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-panel">
+            <div class="login-logo">Sine OS</div>
+            <div class="login-greeting">Welcome to Sine OS</div>
+            <input type="text" id="username" class="login-input" placeholder="Username" autocomplete="off">
+            <input type="password" id="password" class="login-input" placeholder="Password">
+            <button class="login-btn" onclick="handleLogin()">Sign in</button>
+            <div class="login-options">
+                <label class="remember-checkbox">
+                    <input type="checkbox" id="rememberMe">
+                    <span>Remember me</span>
+                </label>
+            </div>
+            <div class="signup-link">
+                <a href="#" onclick="toggleSignup(event)">Create a new account</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="toggleSignup()">&times;</span>
+            <h2>Create Account</h2>
+            <input type="text" id="newUsername" class="modal-input" placeholder="Choose username">
+            <input type="password" id="newPassword" class="modal-input" placeholder="Enter password">
+            <input type="password" id="confirmPassword" class="modal-input" placeholder="Confirm password">
+            <button class="modal-btn" onclick="createAccount()">Create Account</button>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sine OS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="desktop-body">
+    <div class="desktop">
+        <!-- Taskbar -->
+        <div class="taskbar">
+            <div class="taskbar-left">
+                <button class="start-button" onclick="openStartMenu()" title="Start">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zm0 10h8v8h-8v-8zM3 13h8v8H3v-8z"/>
+                    </svg>
+                </button>
+                <div class="taskbar-apps">
+                    <button class="taskbar-item" onclick="openApp('browser')" title="Browser">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                        </svg>
+                    </button>
+                    <button class="taskbar-item" onclick="openApp('notepad')" title="Notepad">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-8-6z"/>
+                        </svg>
+                    </button>
+                    <button class="taskbar-item" onclick="openApp('camera')" title="Camera">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                        </svg>
+                    </button>
+                    <button class="taskbar-item" onclick="openApp('fileExplorer')" title="File Explorer">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="taskbar-right">
+                <div class="system-tray">
+                    <span class="time" id="time">00:00</span>
+                    <button class="system-icon" onclick="toggleSettings()" title="Settings">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l1.72-1.34c.15-.12.19-.34.1-.51l-1.63-2.83c-.12-.22-.37-.29-.59-.22l-2.03.81c-.42-.32-.9-.6-1.44-.79l-.3-2.15c-.04-.24-.24-.41-.5-.41h-3.26c-.26 0-.46.17-.49.41l-.3 2.15c-.54.2-1.02.47-1.44.79l-2.03-.81c-.23-.09-.47 0-.59.22L2.74 8.87c-.1.16-.06.39.1.51l1.72 1.34c-.05.3-.07.62-.07.94s.02.64.07.94l-1.72 1.34c-.15.12-.19.34-.1.51l1.63 2.83c.12.22.37.29.59.22l2.03-.81c.42.32.9.6 1.44.79l.3 2.15c.03.24.23.41.49.41h3.26c.26 0 .46-.17.49-.41l.3-2.15c.54-.2 1.02-.47 1.44-.79l2.03.81c.23.09.47 0 .59-.22l1.63-2.83c.12-.22.07-.39-.1-.51l-1.72-1.34zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Menu -->
+        <div id="startMenu" class="start-menu" style="display: none;">
+            <div class="start-menu-content">
+                <div class="start-user-info">
+                    <div class="user-avatar">👤</div>
+                    <span id="userDisplay">User</span>
+                </div>
+                <div class="start-apps">
+                    <div class="start-app-item" onclick="openApp('browser')">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="#0078d4">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                        </svg>
+                        <span>Browser</span>
+                    </div>
+                    <div class="start-app-item" onclick="openApp('notepad')">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="#ffd700">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-8-6z"/>
+                        </svg>
+                        <span>Notepad</span>
+                    </div>
+                    <div class="start-app-item" onclick="openApp('camera')">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="#9c27b0">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                        </svg>
+                        <span>Camera</span>
+                    </div>
+                    <div class="start-app-item" onclick="openApp('fileExplorer')">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="#4CAF50">
+                            <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
+                        </svg>
+                        <span>File Explorer</span>
+                    </div>
+                </div>
+                <button class="start-logout" onclick="logout()">Sign out</button>
+            </div>
+        </div>
+
+        <!-- Desktop Icons -->
+        <div class="desktop-icons">
+            <div class="desktop-icon" ondblclick="openApp('fileExplorer')">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="#4CAF50">
+                    <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
+                </svg>
+                <span>File Explorer</span>
+            </div>
+            <div class="desktop-icon" ondblclick="openApp('notepad')">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="#ffd700">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-8-6z"/>
+                </svg>
+                <span>Notepad</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Windows/Apps Container -->
+    <div class="windows-container" id="windowsContainer"></div>
+
+    <!-- Settings Window -->
+    <div id="settingsWindow" class="window" style="display: none;">
+        <div class="window-header">
+            <div class="window-title">Settings</div>
+            <div class="window-controls">
+                <button class="window-btn" onclick="minimizeWindow('settingsWindow')">−</button>
+                <button class="window-btn" onclick="maximizeWindow('settingsWindow')">□</button>
+                <button class="window-btn" onclick="closeWindow('settingsWindow')">✕</button>
+            </div>
+        </div>
+        <div class="window-content settings-content">
+            <div class="settings-section">
+                <h3>Account</h3>
+                <p>Logged in as: <strong id="loggedUserDisplay">User</strong></p>
+                <button class="logout-btn" onclick="logout()">Sign out</button>
+            </div>
+            <div class="settings-section">
+                <h3>About Sine OS</h3>
+                <p>Version 1.0</p>
+                <p>A Windows 11 inspired operating system with sleek black theme.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
